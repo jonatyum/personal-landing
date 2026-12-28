@@ -124,6 +124,7 @@ export const collections = {
     'about',
     z.object({
       bio: z.array(text).min(1),
+      photoAlt: text,
       principlesTitle: text,
       principles: z.array(z.object({ title: text, proof: text })),
     }),

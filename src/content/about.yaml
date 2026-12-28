@@ -1,4 +1,7 @@
 main:
+  photoAlt:
+    es: Jonatan Churata, foto de perfil
+    en: Jonatan Churata, profile photo
   bio:
     - es: Soy Jonatan, desarrollador web de El Alto, Bolivia. La programación me abrió puertas que no tenía.
       en: I'm Jonatan, a web developer from El Alto, Bolivia. Programming opened doors I didn't have.
