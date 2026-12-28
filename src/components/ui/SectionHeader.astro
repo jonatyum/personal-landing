@@ -1,7 +1,7 @@
 ---
 interface Props {
   title: string;
-  /** Short mono line above the title; defaults to the title itself. */
+  /** Short mono line above the title. */
   meta?: string;
   /** Two-digit index shown before the meta line. Decorative. */
   number?: string;
@@ -15,9 +15,9 @@ const { title, meta, number, id } = Astro.props;
   <p class="label section-header__meta">
     {number && <span class="section-header__number" aria-hidden="true">{number}</span>}
     <span class="section-header__rule" aria-hidden="true"></span>
-    {meta ?? title}
+    {meta}
   </p>
-  <h2 id={id}>{title}</h2>
+  <h2 id={id} data-split>{title}</h2>
   <slot />
 </header>
 

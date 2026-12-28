@@ -1,28 +1,38 @@
-// Marks which section the reader is on in the header navigation. Progressive enhancement:
-// without it the links still work, they just never light up.
-const links = new Map<string, HTMLAnchorElement>();
-for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]')) {
-  links.set(link.dataset.spyLink!, link);
-}
-
-const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')].filter((section) =>
-  links.has(section.dataset.section!),
-);
+const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]')];
+const menuLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy-menu]')];
+const list = document.querySelector<HTMLElement>('[data-spy-list]');
+const label = document.querySelector<HTMLElement>('[data-spy-current]');
+const toTop = document.querySelector<HTMLElement>('[data-to-top]');
+const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
 
 if (sections.length > 0 && 'IntersectionObserver' in window) {
-  // Page order, so overlapping sections resolve to the topmost one.
   const order = sections.map((section) => section.dataset.section!);
   const visible = new Set<string>();
+  let current: string | undefined;
 
-  const sync = () => {
-    const current = order.find((id) => visible.has(id));
-    for (const [id, link] of links) {
-      if (id === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
+  const mark = (link: HTMLAnchorElement, active: boolean) => {
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   };
 
-  // Only a band across the upper third of the viewport counts as "being read".
+  const movePill = () => {
+    const active = links.find((link) => link.dataset.spyLink === current);
+    if (!list) return;
+    list.toggleAttribute('data-active', !!active);
+    if (!active) return;
+    list.style.setProperty('--pill-x', `${active.offsetLeft}px`);
+    list.style.setProperty('--pill-width', `${active.offsetWidth}px`);
+  };
+
+  const sync = () => {
+    current = order.find((id) => visible.has(id));
+    for (const link of links) mark(link, link.dataset.spyLink === current);
+    for (const link of menuLinks) mark(link, link.dataset.spyMenu === current);
+    if (label) label.textContent = links.find((link) => link.dataset.spyLink === current)?.textContent?.trim() ?? '';
+    toTop?.toggleAttribute('data-visible', current !== undefined);
+    movePill();
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -36,4 +46,6 @@ if (sections.length > 0 && 'IntersectionObserver' in window) {
   );
 
   for (const section of sections) observer.observe(section);
+  window.addEventListener('resize', movePill);
+  document.fonts?.ready.then(movePill);
 }

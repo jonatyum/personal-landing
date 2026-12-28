@@ -18,8 +18,8 @@ const href = (section: typeof hero.primaryCta.section) =>
   `${langHome(lang)}#${sectionId(`section.${section}`, lang)}`;
 ---
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true" data-hero-glow></div>
   <div class="hero__fade" aria-hidden="true"></div>
   <div class="hero__grid container">
     <div class="hero__copy">
@@ -43,7 +43,7 @@ const href = (section: typeof hero.primaryCta.section) =>
       </ul>
     </div>
 
-    <div class="hero__visual">
+    <div class="hero__visual" data-hero-visual>
       <CodeWindow
         file={hero.code.file}
         lines={hero.code.lines}
@@ -57,16 +57,18 @@ const href = (section: typeof hero.primaryCta.section) =>
     </div>
   </div>
 
-  <dl class="hero__proofs container">
-    {
-      hero.proofs.map((proof, index) => (
-        <div class="hero__proof" data-reveal style={`--reveal-delay: ${index}`}>
-          <dt>{pick(proof.value, lang)}</dt>
-          <dd>{pick(proof.label, lang)}</dd>
-        </div>
-      ))
-    }
-  </dl>
+  <div class="container">
+    <dl class="hero__proofs" data-stagger>
+      {
+        hero.proofs.map((proof) => (
+          <div class="hero__proof">
+            <dt>{pick(proof.value, lang)}</dt>
+            <dd>{pick(proof.label, lang)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </section>
 
 <style>
@@ -101,29 +103,7 @@ const href = (section: typeof hero.primaryCta.section) =>
     position: relative;
   }
 
-  /* The glow drifts up and dims as the page scrolls away, so the hero feels like a layer
-     the content slides over rather than a static banner. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .hero__glow {
-        animation-name: glow-drift;
-        animation-duration: auto;
-        animation-fill-mode: both;
-        animation-timing-function: linear;
-        animation-timeline: view();
-        animation-range: exit-crossing 0% exit 100%;
-      }
-    }
-  }
-
-  @keyframes glow-drift {
-    to {
-      translate: 0 -4rem;
-      opacity: 0.15;
-    }
-  }
-
-  /* First paint: the copy rises in on its own, without waiting for the reveal observer. */
+  /* First paint: the copy rises in on its own, without waiting for the scroll animations. */
   @media (prefers-reduced-motion: no-preference) {
     :global(html.js) .hero__copy > *,
     :global(html.js) .hero__visual > * {

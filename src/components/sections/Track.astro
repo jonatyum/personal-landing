@@ -1,7 +1,7 @@
 ---
 import Section from '../layout/Section.astro';
 import Scoreboard from '../blocks/Scoreboard.astro';
-import type { Lang } from '../../i18n/ui';
+import { useTranslations, type Lang } from '../../i18n/ui';
 import { pick, single } from '../../lib/content';
 
 interface Props {
@@ -9,11 +9,13 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 const track = await single('track');
 ---
 
 <Section name="track" lang={lang}>
   <Scoreboard
+    moreLabel={t('track.more')}
     caption={pick(track.caption, lang)}
     columns={{
       year: pick(track.columns.year, lang),
@@ -24,7 +26,7 @@ const track = await single('track');
     rows={track.rows.map((row) => ({
       year: row.year,
       event: pick(row.event, lang),
-      place: row.place,
+      place: pick(row.place, lang),
       role: pick(row.role, lang),
       highlight: row.highlight,
     }))}

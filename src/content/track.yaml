@@ -27,12 +27,12 @@ main:
       highlight: true
     - year: 2024
       event:
-        es: IOI 2024
-        en: IOI 2024
-      place: Egipto
+        es: IOI 2024 · visita preparatoria de la IOI 2025
+        en: IOI 2024 · preparatory visit for IOI 2025
+      place: { es: Egipto, en: Egypt }
       role:
-        es: Comisión organizadora local de la IOI 2025
-        en: Local organising committee for IOI 2025
+        es: Comisión organizadora local
+        en: Local organising committee
     - year: 2022
       event:
         es: ICPC Regional Sudamérica Sur
@@ -85,7 +85,7 @@ main:
       event:
         es: 6.ª Olimpiada Científica Estudiantil
         en: 6th National Student Science Olympiad
-      place: Ministerio de Educación
+      place: { es: Ministerio de Educación, en: Ministry of Education }
       role:
         es: Comité logístico
         en: Logistics committee
@@ -93,7 +93,7 @@ main:
       event:
         es: 4.ª Olimpiada Científica Estudiantil
         en: 4th National Student Science Olympiad
-      place: Ministerio de Educación
+      place: { es: Ministerio de Educación, en: Ministry of Education }
       role:
         es: Colaborador
         en: Contributor

@@ -1,0 +1,157 @@
+---
+export type Visual = 'segments' | 'forecast' | 'training' | 'download';
+
+interface Props {
+  kind: Visual;
+}
+
+const { kind } = Astro.props;
+
+const segmentRows = [
+  [
+    [64, 38, 82],
+    [46, 92, 30],
+  ],
+  [
+    [88, 44, 52],
+    [36, 70, 62],
+  ],
+  [
+    [50, 76, 58],
+    [94, 40, 34],
+  ],
+  [
+    [42, 60, 80],
+    [72, 34, 66],
+  ],
+];
+const segments = segmentRows.map((rows, index) => ({
+  x: index % 2 === 0 ? 12 : 252,
+  y: index < 2 ? 14 : 124,
+  tone: index % 2 === (index < 2 ? 0 : 1) ? 'accent' : 'accent-2',
+  words: rows.flatMap((widths, row) =>
+    widths.map((width, column) => ({
+      width: width * 0.9,
+      x: 16 + widths.slice(0, column).reduce((total, value) => total + value * 0.9 + 6, 0),
+      y: 26 + row * 26,
+    })),
+  ),
+}));
+
+const forecast = [10, 18, 30, 48, 70, 92, 104, 96, 76, 52, 34, 20, 12];
+const training = Array.from({ length: 48 }, (_, index) => ((index * 7 + Math.floor(index / 5) * 3) % 11) / 10);
+---
+
+<div class="visual" data-visual={kind} aria-hidden="true">
+  {
+    kind === 'segments' && (
+      <svg viewBox="0 0 480 224" focusable="false">
+        {segments.map((segment) => (
+          <g transform={`translate(${segment.x} ${segment.y})`}>
+            <g data-visual-group>
+              <rect class="visual__frame" data-visual-frame width="216" height="88" rx="12" />
+              {segment.words.map((word) => (
+                <rect
+                  class={`visual__${segment.tone}`}
+                  data-visual-item
+                  x={word.x}
+                  y={word.y}
+                  width={word.width}
+                  height="12"
+                  rx="6"
+                />
+              ))}
+            </g>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+  {
+    kind === 'forecast' && (
+      <svg viewBox="0 0 320 128" focusable="false">
+        {forecast.map((height, index) => (
+          <rect
+            class={index === 6 ? 'visual__accent-2' : 'visual__accent'}
+            data-visual-item
+            x={12 + index * 23}
+            y={118 - height}
+            width="15"
+            height={height}
+            rx="4"
+            opacity={index === 6 ? 1 : 0.3 + height / 200}
+          />
+        ))}
+      </svg>
+    )
+  }
+  {
+    kind === 'training' && (
+      <svg viewBox="0 0 320 128" focusable="false">
+        {training.map((level, index) => (
+          <rect
+            class={level > 0.8 ? 'visual__accent-2' : 'visual__accent'}
+            data-visual-item
+            x={14 + (index % 12) * 25}
+            y={16 + Math.floor(index / 12) * 25}
+            width="18"
+            height="18"
+            rx="5"
+            opacity={0.2 + level * 0.8}
+          />
+        ))}
+      </svg>
+    )
+  }
+  {
+    kind === 'download' && (
+      <svg viewBox="0 0 320 128" focusable="false">
+        <rect class="visual__frame" x="24" y="20" width="272" height="36" rx="18" />
+        <rect class="visual__accent" data-visual-item x="42" y="33" width="86" height="10" rx="5" />
+        <rect class="visual__line" data-visual-item x="136" y="33" width="112" height="10" rx="5" />
+        <path class="visual__stroke" data-visual-item d="M268 31v12m-5-5 5 5 5-5" />
+        <rect class="visual__line" x="24" y="86" width="272" height="12" rx="6" />
+        <rect class="visual__accent-2" data-visual-bar x="24" y="86" width="272" height="12" rx="6" />
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .visual {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-2);
+    background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 10%, var(--surface-2)), var(--surface-2));
+    overflow: hidden;
+  }
+
+  .visual svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .visual__frame {
+    fill: var(--surface);
+    stroke: var(--border-strong);
+  }
+
+  .visual__accent {
+    fill: var(--accent);
+  }
+
+  .visual__accent-2 {
+    fill: var(--accent-2);
+  }
+
+  .visual__line {
+    fill: var(--border-strong);
+  }
+
+  .visual__stroke {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

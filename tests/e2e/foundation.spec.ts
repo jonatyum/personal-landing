@@ -30,6 +30,7 @@ test.describe('accessibility', () => {
   }
 
   test('no axe violations with the mobile menu open', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('./');
     await page.getByRole('button', { name: 'Menú' }).click();

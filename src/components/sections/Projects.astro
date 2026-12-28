@@ -20,23 +20,26 @@ const repoLabel = pick(projects.repoLabel, lang);
 
 <Section name="projects" lang={lang}>
   <div class="projects">
-    {
-      featured.map((item) => (
-        <ProjectCard
-          lang={lang}
-          featured
-          title={item.title}
-          context={pick(item.context, lang)}
-          headline={pick(item.headline, lang)}
-          body={pick(item.body, lang)}
-          tags={item.tags}
-          repo={item.repo}
-          repoLabel={repoLabel}
-        >
-          <Pending label="Demo interactiva de segmentación (F3): hace falta el JSON exportado de la tesis." />
-        </ProjectCard>
-      ))
-    }
+    <div data-stagger>
+      {
+        featured.map((item) => (
+          <ProjectCard
+            lang={lang}
+            featured
+            visual={item.visual}
+            title={item.title}
+            context={pick(item.context, lang)}
+            headline={pick(item.headline, lang)}
+            body={pick(item.body, lang)}
+            tags={item.tags}
+            repo={item.repo}
+            repoLabel={repoLabel}
+          >
+            <Pending label="Demo interactiva de segmentación (F3): hace falta el JSON exportado de la tesis." />
+          </ProjectCard>
+        ))
+      }
+    </div>
 
     <ul role="list" class="projects__grid" data-stagger>
       {
@@ -44,6 +47,7 @@ const repoLabel = pick(projects.repoLabel, lang);
           <li>
             <ProjectCard
               lang={lang}
+              visual={item.visual}
               title={item.title}
               context={pick(item.context, lang)}
               headline={pick(item.headline, lang)}

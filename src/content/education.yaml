@@ -4,27 +4,24 @@ main:
     en: Studies
   degrees:
     - title:
-        es: Licenciatura en Informática
-        en: BSc in Computer Science
+        es: Estudios de Informática
+        en: Computer Science studies
       org: Universidad Mayor de San Andrés (UMSA)
-      detail:
-        es: 'Tesis: LLM Optimal Segmentation'
-        en: 'Thesis: LLM Optimal Segmentation'
     - title:
         es: Técnico en ensamblaje, configuración y mantenimiento de computadoras
         en: Technician in computer assembly, configuration and maintenance
       org: Fundación INFOCAL
       year: '2012'
   coursesTitle:
-    es: Cursos
-    en: Courses
+    es: Cursos complementarios (2017–2019)
+    en: Additional courses (2017–2019)
   courses:
-    - title: Aplicaciones Industriales con Arduino
+    - title: { es: Aplicaciones Industriales con Arduino, en: Industrial Applications with Arduino }
       org: UMSA
       year: '2017'
-    - title: Uso Responsable de las TICs
+    - title: { es: Uso Responsable de las TICs, en: Responsible Use of ICT }
       org: UMSA
       year: '2018'
-    - title: SCRUM con LEGO
-      org: Gobierno Autónomo Municipal de El Alto
+    - title: { es: SCRUM con LEGO, en: SCRUM with LEGO }
+      org: { es: Gobierno Autónomo Municipal de El Alto, en: Municipal Government of El Alto }
       year: '2019'

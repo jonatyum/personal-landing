@@ -9,18 +9,20 @@ main:
     es: Dónde encontrarme
     en: Where to find me
   networks:
-    - key: telegram
-      label: Telegram
-      handle: '@jonatyum'
-    - key: whatsapp
-      label: WhatsApp
-      handle: '+591 75803727'
-    - key: instagram
-      label: Instagram
-      handle: '@jonatyum'
-    - key: facebook
-      label: Facebook
-      handle: '/jonatyum'
     - key: linkedin
       label: LinkedIn
       handle: '/in/jonatyum'
+    - key: whatsapp
+      label: WhatsApp
+      handle: '+591 75803727'
+    - key: telegram
+      label: Telegram
+      handle: '@jonatyum'
+    - key: instagram
+      label: Instagram
+      handle: '@jonatyum'
+      compact: true
+    - key: facebook
+      label: Facebook
+      handle: '/jonatyum'
+      compact: true

@@ -23,7 +23,7 @@ const missing = contact.networks.filter((network) => !site.links[network.key]).m
 
 <Section name="contact" lang={lang}>
   <div class="contact">
-    <div class="contact__copy">
+    <div class="contact__copy" data-reveal>
       <p class="contact__title">{pick(contact.title, lang)}</p>
       <p class="lead">{pick(contact.body, lang)}</p>
       {
@@ -44,7 +44,7 @@ const missing = contact.networks.filter((network) => !site.links[network.key]).m
         {
           networks.map((network) => (
             <li>
-              <a class="contact__link" href={network.href}>
+              <a class:list={['contact__link', { 'contact__link--compact': network.compact }]} href={network.href}>
                 <span class="contact__label">{network.label}</span>
                 {network.handle && <span class="contact__handle mono">{network.handle}</span>}
                 <span class="sr-only">{t('link.external')}</span>
@@ -136,6 +136,11 @@ const missing = contact.networks.filter((network) => !site.links[network.key]).m
     font-size: var(--fs-h3);
     font-weight: 700;
     letter-spacing: -0.02em;
+  }
+
+  .contact__link--compact .contact__label {
+    font-size: var(--fs-body);
+    font-weight: 600;
   }
 
   .contact__handle {
