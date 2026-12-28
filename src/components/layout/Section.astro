@@ -48,6 +48,10 @@ const tinted = index % 2 === 1;
     position: relative;
   }
 
+  .section:focus {
+    outline: none;
+  }
+
   .section--tinted {
     background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 5%, var(--bg)), var(--bg) 55%);
   }
@@ -64,9 +68,9 @@ const tinted = index % 2 === 1;
   /* A hairline that drops from the section border down to the heading and ends in a dot.
      It is drawn from top to bottom while the section scrolls into view. */
   .section__rail {
+    display: none;
     position: absolute;
     top: 0;
-    left: var(--gutter);
     width: 1px;
     height: var(--section-pad);
     background: linear-gradient(to bottom, transparent, var(--accent));
@@ -87,10 +91,11 @@ const tinted = index % 2 === 1;
     translate: -50% 50%;
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1300px) {
     /* Outside the content column once the container stops touching the viewport edges. */
     .section__rail {
-      left: max(var(--gutter), 50% - var(--container) / 2 - var(--space-6));
+      display: block;
+      left: calc(50% - var(--container) / 2 - var(--space-6));
     }
   }
 

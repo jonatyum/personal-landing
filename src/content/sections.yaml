@@ -1,8 +1,8 @@
 main:
   experience:
     lead:
-      es: 'Aplicaciones web completas: la interfaz, el servidor y lo que hay en medio.'
-      en: 'Complete web applications: the interface, the server and everything in between.'
+      es: Backend en Java, docencia universitaria y aplicaciones web de principio a fin.
+      en: Back end in Java, university teaching and web applications end to end.
   projects:
     lead:
       es: Lo que construyo por mi cuenta.
@@ -12,17 +12,17 @@ main:
       en: Personal projects, with the source open on GitHub.
   track:
     lead:
-      es: Diez años en la programación competitiva, a los dos lados del enunciado.
-      en: Ten years in competitive programming, on both sides of the problem statement.
+      es: Más de diez años en la programación competitiva, a los dos lados del enunciado.
+      en: Over ten years in competitive programming, on both sides of the problem statement.
     intro:
       es: >-
-        Empecé resolviendo problemas contra el reloj. Después pasé a juzgarlos, a organizar competencias y, en
-        2025, al comité técnico anfitrión de la Olimpiada Internacional de Informática, en Sucre: 330 concursantes
-        de 84 delegaciones.
+        He resuelto problemas contra el reloj, los he juzgado y he ayudado a organizar competencias. En 2025 formé
+        parte del comité técnico anfitrión de la Olimpiada Internacional de Informática, en Sucre: 330
+        concursantes de 84 delegaciones.
       en: >-
-        I started out solving problems against the clock. Then I moved on to judging them, to running contests
-        and, in 2025, to the host technical committee of the International Olympiad in Informatics, in Sucre:
-        330 contestants from 84 delegations.
+        I have solved problems against the clock, judged them and helped run contests. In 2025 I was part of the
+        host technical committee of the International Olympiad in Informatics, in Sucre: 330 contestants from 84
+        delegations.
   about: {}
   education: {}
   contact: {}

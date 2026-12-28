@@ -5,6 +5,7 @@ import { z } from 'astro/zod';
 // Every YAML file holds a single `main` entry; lists live inside it so their order is the file's order.
 // Translatable strings are { es, en? }: English is filled in during the i18n phase.
 const text = z.object({ es: z.string().min(1), en: z.string().min(1).optional() });
+const localizable = z.union([text, z.string().min(1).transform((es) => ({ es }))]);
 const sectionKey = z.enum(['experience', 'projects', 'track', 'about', 'education', 'contact']);
 const url = z.url();
 
@@ -76,7 +77,7 @@ export const collections = {
         }),
       ),
       stackTitle: text,
-      stack: z.array(z.object({ label: text, items: z.array(z.string()).min(1) })),
+      stack: z.array(z.object({ label: text, items: z.array(z.string()).min(1), core: z.boolean().default(false) })),
     }),
   ),
 
@@ -87,6 +88,7 @@ export const collections = {
         z.object({
           id: z.string(),
           featured: z.boolean().default(false),
+          visual: z.enum(['segments', 'forecast', 'training', 'download']),
           title: z.string(),
           context: text,
           headline: text,
@@ -110,7 +112,7 @@ export const collections = {
         z.object({
           year: z.number().int(),
           event: text,
-          place: z.string(),
+          place: localizable,
           role: text,
           highlight: z.boolean().default(false),
         }),
@@ -122,7 +124,6 @@ export const collections = {
     'about',
     z.object({
       bio: z.array(text).min(1),
-      photoAlt: text,
       principlesTitle: text,
       principles: z.array(z.object({ title: text, proof: text })),
     }),
@@ -134,7 +135,7 @@ export const collections = {
       degreesTitle: text,
       degrees: z.array(z.object({ title: text, org: z.string(), detail: text.optional(), year: z.string().optional() })),
       coursesTitle: text,
-      courses: z.array(z.object({ title: z.string(), org: z.string(), year: z.string() })),
+      courses: z.array(z.object({ title: localizable, org: localizable, year: z.string() })),
     }),
   ),
 
@@ -150,6 +151,7 @@ export const collections = {
           key: z.enum(['telegram', 'whatsapp', 'instagram', 'facebook', 'linkedin']),
           label: z.string(),
           handle: z.string(),
+          compact: z.boolean().default(false),
         }),
       ),
     }),

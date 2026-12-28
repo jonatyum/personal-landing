@@ -11,10 +11,10 @@ main:
   subtitle:
     es: >-
       Soy Jonatan, desarrollador web de El Alto, Bolivia. Construyo la interfaz con React y el servidor con Java
-      y Spring Boot, con la base algorítmica de diez años de programación competitiva.
+      y Spring Boot, con la base algorítmica de más de diez años de programación competitiva.
     en: >-
       I'm Jonatan, a web developer from El Alto, Bolivia. I build the interface with React and the server with
-      Java and Spring Boot, on the algorithmic foundation of ten years of competitive programming.
+      Java and Spring Boot, on the algorithmic foundation of over ten years of competitive programming.
   primaryCta:
     label:
       es: Ver proyectos

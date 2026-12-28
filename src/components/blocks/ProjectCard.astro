@@ -1,10 +1,12 @@
 ---
 import Tag from '../ui/Tag.astro';
 import TextLink from '../ui/TextLink.astro';
+import ProjectVisual, { type Visual } from './ProjectVisual.astro';
 import type { Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
+  visual: Visual;
   title: string;
   context: string;
   headline: string;
@@ -15,10 +17,11 @@ interface Props {
   featured?: boolean;
 }
 
-const { lang, title, context, headline, body, tags, repo, repoLabel, featured = false } = Astro.props;
+const { lang, visual, title, context, headline, body, tags, repo, repoLabel, featured = false } = Astro.props;
 ---
 
 <article class:list={['project', { 'project--featured': featured }]}>
+  <div class="project__visual"><ProjectVisual kind={visual} /></div>
   <div class="project__main">
     <p class="label">{context}</p>
     <h3>{title}</h3>
@@ -96,8 +99,9 @@ const { lang, title, context, headline, body, tags, repo, repoLabel, featured = 
   @media (min-width: 1024px) {
     .project--featured {
       display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-12);
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      grid-template-rows: auto 1fr;
+      gap: var(--space-6) var(--space-12);
       padding: var(--space-12);
     }
 
@@ -109,7 +113,16 @@ const { lang, title, context, headline, body, tags, repo, repoLabel, featured = 
 
     .project--featured .project__side {
       margin-top: 0;
-      justify-content: flex-end;
+    }
+
+    .project--featured .project__main {
+      grid-row: 1 / span 2;
+      grid-column: 1;
+    }
+
+    .project--featured .project__visual,
+    .project--featured .project__side {
+      grid-column: 2;
     }
   }
 </style>

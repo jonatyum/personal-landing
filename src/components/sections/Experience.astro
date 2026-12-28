@@ -1,7 +1,6 @@
 ---
 import Section from '../layout/Section.astro';
 import Tag from '../ui/Tag.astro';
-import Pending from '../ui/Pending.astro';
 import type { Lang } from '../../i18n/ui';
 import { pick, single } from '../../lib/content';
 
@@ -14,9 +13,9 @@ const experience = await single('experience');
 ---
 
 <Section name="experience" lang={lang}>
-  <ol role="list" class="jobs" data-stagger>
+  <ol role="list" class="jobs" data-stagger data-timeline>
     {
-      experience.jobs.map((job, index) => (
+      experience.jobs.map((job) => (
         <li class="job">
           <p class="job__period label">
             <time datetime={job.start}>{pick(job.period, lang)}</time>
@@ -35,9 +34,6 @@ const experience = await single('experience');
                 ))}
               </ul>
             )}
-            {index === 0 && job.achievements.length === 0 && (
-              <Pending label="Logros concretos con cifras y confirmar qué se puede nombrar por el NDA." />
-            )}
           </div>
         </li>
       ))
@@ -54,7 +50,7 @@ const experience = await single('experience');
             <dd>
               <ul role="list" class="cluster stack-group__items">
                 {group.items.map((item) => (
-                  <Tag>{item}</Tag>
+                  <Tag strong={group.core}>{item}</Tag>
                 ))}
               </ul>
             </dd>
@@ -82,6 +78,8 @@ const experience = await single('experience');
     inset-inline-start: 3px;
     width: 1px;
     background: linear-gradient(to bottom, var(--accent), var(--border-subtle));
+    transform-origin: 50% 0;
+    scale: 1 var(--timeline-progress, 1);
   }
 
   .job {
@@ -142,7 +140,7 @@ const experience = await single('experience');
 
   .stack-group {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-3) var(--gutter);
   }
 
   .stack-group dd {

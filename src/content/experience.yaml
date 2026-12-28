@@ -12,8 +12,12 @@ main:
         en: Since 2022
       start: '2022'
       summary:
-        es: Desarrollo backend en Java.
-        en: Back-end development in Java.
+        es: >-
+          Desarrollo de funcionalidades backend en Java. Trabajo por subcontratación, en colaboración con Zebra
+          Technologies, en distintos proyectos.
+        en: >-
+          Development of back-end features in Java. Subcontracted work, in collaboration with Zebra Technologies,
+          across several projects.
       achievements: []
     - role:
         es: Asistente de cátedra
@@ -38,18 +42,19 @@ main:
     en: What I work with
   stack:
     - label:
+        es: Núcleo
+        en: Core
+      core: true
+      items: [Java, Spring Boot, React, JavaScript, RabbitMQ, ActiveMQ, Docker, Grafana, Prometheus]
+    - label:
         es: Frontend
         en: Front end
-      items: [React, JavaScript, TypeScript, HTML/CSS, Vite, Streamlit]
+      items: [TypeScript, HTML/CSS, Vite, Streamlit]
     - label:
         es: Backend y datos
         en: Back end and data
-      items: [Java, Spring Boot, Struts, Python, Node.js, Fastify, FastAPI, RabbitMQ, ActiveMQ, Prisma, PostgreSQL]
+      items: [Python, FastAPI, Node.js, Fastify, Struts, Hibernate, Prisma, PostgreSQL, SQL]
     - label:
-        es: Infraestructura y observabilidad
-        en: Infrastructure and observability
-      items: [Docker, Grafana, Prometheus, Linux, Render, GitHub Pages]
-    - label:
-        es: Base
-        en: Foundations
-      items: [C++, SQL, Hibernate, Git, LaTeX, Scrum]
+        es: Herramientas
+        en: Tools
+      items: [Linux, Git, C++, Scrum]

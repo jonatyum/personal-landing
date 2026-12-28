@@ -1,0 +1,59 @@
+---
+import Icon from '../ui/Icon.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<a class="to-top" href="#main" data-to-top>
+  <Icon name="arrow-up" />
+  <span class="sr-only">{t('nav.top')}</span>
+</a>
+
+<style>
+  .to-top {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: var(--z-header);
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-card);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 8px;
+    transition:
+      opacity var(--dur-2) var(--ease),
+      visibility var(--dur-2),
+      translate var(--dur-2) var(--ease),
+      border-color var(--dur-1) var(--ease);
+  }
+
+  .to-top[data-visible] {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  .to-top:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (min-width: 600px) {
+    .to-top {
+      right: var(--space-6);
+      bottom: var(--space-6);
+    }
+  }
+</style>

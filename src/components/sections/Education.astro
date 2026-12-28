@@ -1,6 +1,6 @@
 ---
 import Section from '../layout/Section.astro';
-import Pending from '../ui/Pending.astro';
+import Disclosure from '../ui/Disclosure.astro';
 import type { Lang } from '../../i18n/ui';
 import { pick, single } from '../../lib/content';
 
@@ -14,57 +14,60 @@ const education = await single('education');
 
 <Section name="education" lang={lang}>
   <div class="education">
-    <div class="education__col">
-      <h3>{pick(education.degreesTitle, lang)}</h3>
-      <ul role="list" data-stagger>
-        {
-          education.degrees.map((degree) => (
-            <li class="education__item">
-              <p class="education__title">{pick(degree.title, lang)}</p>
-              <p class="muted">
-                {degree.org}
-                {degree.year && <> · {degree.year}</>}
-              </p>
-              {degree.detail && <p class="muted">{pick(degree.detail, lang)}</p>}
-            </li>
-          ))
-        }
-      </ul>
-      <Pending label="Estado de la tesis, si se muestra Matemática, y nivel de inglés." />
-    </div>
+    <h3>{pick(education.degreesTitle, lang)}</h3>
+    <ul role="list" class="education__degrees" data-stagger>
+      {
+        education.degrees.map((degree) => (
+          <li class="education__degree">
+            <p class="education__title">{pick(degree.title, lang)}</p>
+            <p class="muted">
+              {degree.org}
+              {degree.year && <> · {degree.year}</>}
+            </p>
+            {degree.detail && <p class="muted">{pick(degree.detail, lang)}</p>}
+          </li>
+        ))
+      }
+    </ul>
 
-    <div class="education__col">
-      <h3>{pick(education.coursesTitle, lang)}</h3>
-      <ul role="list" data-stagger>
+    <Disclosure summary={pick(education.coursesTitle, lang)}>
+      <ul role="list">
         {
           education.courses.map((course) => (
-            <li class="education__item">
-              <p class="education__title">{course.title}</p>
+            <li class="education__course">
+              <p class="education__title">{pick(course.title, lang)}</p>
               <p class="muted">
-                {course.org} · {course.year}
+                {pick(course.org, lang)} · {course.year}
               </p>
             </li>
           ))
         }
       </ul>
-    </div>
+    </Disclosure>
   </div>
 </Section>
 
 <style>
   .education {
-    display: grid;
-    gap: var(--space-12) var(--gutter);
-  }
-
-  .education__col {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-6);
   }
 
-  .education__item {
-    padding-block: var(--space-4);
+  .education__degrees {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .education__degree {
+    padding: var(--space-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-3);
+    background: var(--surface);
+  }
+
+  .education__course {
+    padding-block: var(--space-3);
     border-top: 1px solid var(--border-subtle);
   }
 
@@ -73,9 +76,8 @@ const education = await single('education');
   }
 
   @media (min-width: 1024px) {
-    .education {
+    .education__degrees {
       grid-template-columns: 1fr 1fr;
-      gap: var(--space-16);
     }
   }
 </style>

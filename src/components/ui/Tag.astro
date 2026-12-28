@@ -1,12 +1,12 @@
 ---
 interface Props {
-  as?: 'li' | 'span';
+  strong?: boolean;
 }
 
-const { as: Element = 'li' } = Astro.props as Props;
+const { strong = false } = Astro.props;
 ---
 
-<Element class="tag"><slot /></Element>
+<li class:list={['tag', { 'tag--strong': strong }]}><slot /></li>
 
 <style>
   .tag {
@@ -20,5 +20,11 @@ const { as: Element = 'li' } = Astro.props as Props;
     font-size: var(--fs-label);
     line-height: 1.6;
     color: var(--text-muted);
+  }
+
+  .tag--strong {
+    border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--text);
   }
 </style>
